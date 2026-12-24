@@ -1,6 +1,5 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
-#include <gdiplus.h>
 #include <string>
 #include <vector>
 #include <fstream>
@@ -8,11 +7,8 @@
 #include <cmath>
 #include <random>
 
-#pragma comment(lib, "gdiplus.lib")
 #pragma comment(lib, "user32.lib")
 #pragma comment(lib, "gdi32.lib")
-
-using namespace Gdiplus;
 
 static bool g_Running = false;
 static HWND g_HudWnd = nullptr;
@@ -195,8 +191,6 @@ LRESULT CALLBACK HudProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
 }
 
 DWORD WINAPI MainThread(LPVOID) {
-    GdiplusStartupInput gsi; ULONG_PTR tok; GdiplusStartup(&tok, &gsi, nullptr);
-
     WNDCLASSA wc = {0};
     wc.lpfnWndProc = HudProc;
     wc.hInstance = GetModuleHandleA(nullptr);
